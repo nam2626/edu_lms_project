@@ -1,0 +1,15 @@
+services:
+  db:
+    image: ankane/pgvector:latest
+    container_name: lms-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: lmsuser
+      POSTGRES_PASSWORD: lmspassword
+      POSTGRES_DB: lmsdb
+    volumes:
+      - lms-db-data:/var/lib/postgresql/data
+
+volumes:
+  lms-db-data:

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: lms-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lmsdb
+    username: lmsuser
+    password: lmspassword
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+
+lms:
+  jwt:
+    secret: ${JWT_SECRET:lms_secret_key_for_development_purposes_only_32_chars_min}
+    expiration: 86400000 # 24 hours
